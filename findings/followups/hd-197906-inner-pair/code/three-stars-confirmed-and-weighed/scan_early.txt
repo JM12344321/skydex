@@ -1,0 +1,9 @@
+early 4729 periods; median 8952.9
+P 6.10482 d  better than the median by 1265  K 65 phase 0.1
+P 3.05237 d  better than the median by 902  K 35 phase 0.4
+P 3.03180 d  better than the median by 755  K 65 phase 0.0
+P 2.89288 d  better than the median by 698  K 65 phase 0.4
+P 1.51621 d  better than the median by 690  K 35 phase 0.4
+P 7.56847 d  better than the median by 638  K 65 phase 0.3
+P 25.25640 d  better than the median by 634  K 65 phase 0.3
+P 2.09473 d  better than the median by 625  K 65 phase 0.4

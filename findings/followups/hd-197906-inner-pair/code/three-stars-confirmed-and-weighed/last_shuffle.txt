@@ -1,0 +1,5 @@
+right dates  long orbit 20.0 10.0 best period 6.1038, better than the median by 2738
+right dates  long orbit 15.0 15.0 best period 6.1038, better than the median by 2685
+shuffle 1 long orbit 20.0 10.0 best period 2.2975, better than the median by 1382
+shuffle 2 long orbit 20.0 10.0 best period 6.0301, better than the median by 1319
+shuffle 3 long orbit 20.0 10.0 best period 7.4111, better than the median by 1285

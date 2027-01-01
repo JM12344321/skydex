@@ -1,0 +1,6 @@
+planted KA    found minus put in 0.012 +- 0.289 (quoted error 0.235)
+planted Kpair found minus put in 0.050 +- 0.339 (quoted error 0.231)
+planted KB    found minus put in -0.083 +- 0.482 (quoted error 0.350)
+planted KC    found minus put in 0.104 +- 0.682 (quoted error 0.394)
+made from two free stars: orbit minus free two: 469 to 836
+made from three stars: -2443 to -2053

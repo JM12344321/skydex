@@ -1064,6 +1064,10 @@
       "at": "2026-12-27T19:47:30Z",
       "sha": "cf36eb0"
     },
+    "cd-31-1974-t6-brown-dwarf-companion": {
+      "at": "2027-01-01T07:15:46Z",
+      "sha": "ad76da0"
+    },
     "cd-34-111": {
       "at": "2026-12-09T19:16:16Z",
       "sha": "9dc6be1"
@@ -8631,6 +8635,10 @@
     "lisa-dwd-15yr-gr-orbital-decay-gaia-dr4-9ccd": {
       "at": "2026-12-20T16:38:27Z",
       "sha": "6933b18"
+    },
+    "lithium-rich-halo-stars": {
+      "at": "2027-01-01T06:57:30Z",
+      "sha": "3b253e2"
     },
     "little-red-dot-candidates-ztf-variability": {
       "at": "2026-12-25T18:49:49Z",
@@ -19542,6 +19550,10 @@
       "at": "2026-12-29T17:04:27Z",
       "sha": "3dabd00"
     },
+    "hd-197906-inner-pair/three-stars-confirmed-and-weighed": {
+      "at": "2027-01-01T06:55:52Z",
+      "sha": "1ef968a"
+    },
     "hd-200143-b/spots-weaken-the-orbit-in-the-speeds": {
       "at": "2026-12-29T12:23:03Z",
       "sha": "450df3f"
@@ -30270,7 +30282,13 @@
     "6266": "/v4334-sgr-sakurai-jwst-go6866-hcn-neiii",
     "6267": "/two-giants-hidden-by-spinning-discs",
     "6268": "/tic-162494262-23d#followup-own-light-curves-show-the-same-dips",
-    "6269": "/tess-independent-search-2-more-candidates-2027"
+    "6269": "/tess-independent-search-2-more-candidates-2027",
+    "6270": "/371-triple-stars-gaia-ztf",
+    "6271": "/uranus-subaru-2008-2024",
+    "6272": "/hd-197906-inner-pair#followup-three-stars-confirmed-and-weighed",
+    "6273": "/lithium-rich-halo-stars",
+    "6274": "/cd-31-1974-t6-brown-dwarf-companion",
+    "6275": "/cd-31-1974-t6-brown-dwarf-companion"
   },
   "verifications": {
     "jws059": [

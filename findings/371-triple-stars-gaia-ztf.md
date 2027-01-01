@@ -2,8 +2,8 @@
 id: 371-triple-stars-gaia-ztf
 name: 371 star pairs with a secret third companion
 batch_count: 371
-short_description: Eclipses that run early, then late, betray a third body, and Gaia sees the same orbit. 59 look new
-claim: Gaia DR4 astrometry and ZTF eclipse timing, analysed separately, agree in period and phase for 371 compact triples. We found no earlier mention as a triple for 59; about 14 of the 371 should be chance matches.
+short_description: Eclipses that run early, then late, betray a third body, and Gaia sees the same orbit. 58 look new
+claim: Gaia DR4 astrometry and ZTF eclipse timing, analysed separately, agree in period and phase for 371 compact triples. We found no earlier mention as a triple for 58; about 14 of the 371 should be chance matches.
 claim_type: confirmation
 kind: multiple-star
 uat:
@@ -17,7 +17,7 @@ summary_rows:
   value: '371'
   dim: 1.2 to 7 year outer orbits
 - label: no earlier mention
-  value: '59'
+  value: '58'
 - label: expected by luck
   value: about 14 of 371
 - label: test signals recovered
@@ -43,13 +43,13 @@ data:
   release: Non-single-star solutions and public ZTF photometry
   usage_rules: Public data. Credit ESA/Gaia/DPAC and ZTF.
 known_check:
-  date: '2026-12-31'
+  date: '2027-01-01'
   sources:
   - Skydex
   - Zenodo
   - arXiv
   - SIMBAD (mirror, data to 2026-10-14)
-  result: No earlier report found, apart from the work credited in the text.
+  result: One system first counted as unmentioned was already published; see the text. No other earlier report found, apart from the work credited.
 reported_to: not yet
 viewer: data-plot
 viewer_data:
@@ -96,13 +96,14 @@ viewer_data:
            [3.5202, 3.6021], [1.9737, 1.9609], [3.6572, 3.5189], [3.2368, 3.2046], [4.0499, 3.9554], [2.6472, 2.6577], [3.1659, 3.1305], [4.1791, 4.1448],
            [2.342, 2.3097], [4.8402, 4.9977], [3.1326, 3.2046], [3.3474, 3.358], [4.2999, 4.7693], [3.3134, 3.2046], [4.9409, 4.9977], [2.3111, 2.4203],
            [3.5816, 3.4375], [2.139, 2.1532], [4.0672, 4.049], [3.2151, 3.2046], [2.91, 2.9874], [1.7231, 1.7445], [4.8487, 4.8822], [4.2418, 4.2429],
-           [3.8385, 3.7746], [2.5997, 2.5362], [4.3393, 4.5513], [3.2006, 3.2046], [3.9448, 3.864], [3.9455, 3.6874], [3.4867, 3.7746], [3.0936, 3.2804],
-           [1.8424, 1.7041], [2.6252, 2.6577], [2.9881, 3.1305], [2.8136, 2.7206], [1.3912, 1.3487], [4.3602, 4.2429], [2.7773, 2.785], [5.4944, 5.116],
-           [4.3317, 4.049], [3.1599, 3.2046], [4.1115, 3.864], [4.3571, 4.3433], [3.284, 3.2046], [2.4186, 2.4776], [3.4594, 3.6021], [2.7338, 2.785],
-           [3.5514, 3.6021], [2.2314, 2.2042], [2.6923, 2.785], [1.9475, 1.9609], [2.509, 2.5963], [1.7543, 1.7445], [1.681, 1.7041], [3.2695, 3.358],
-           [4.1282, 4.2429], [1.2696, 1.2573], [2.4992, 2.5963], [1.4539, 1.4133], [2.7444, 2.7206], [1.4114, 1.4133], [1.9043, 1.8713], [2.7722, 2.785],
-           [2.6835, 2.4776], [2.312, 2.3097], [2.0607, 2.0548], [2.9144, 3.0581], [3.2703, 3.358], [4.6436, 4.3433], [2.9481, 2.8509], [4.0114, 3.864],
-           [4.4777, 4.8822], [3.9891, 4.1448], [3.1956, 3.2804], [3.0358, 3.0581], [3.3166, 3.358], [1.5539, 1.5161], [4.621, 4.9977], [4.1395, 4.1448]]
+           [3.8385, 3.7746], [2.5997, 2.5362], [4.3393, 4.5513], [3.2006, 3.2046], [1.4561, 1.4468], [3.9448, 3.864], [3.9455, 3.6874], [3.4867, 3.7746],
+           [3.0936, 3.2804], [1.8424, 1.7041], [2.6252, 2.6577], [2.9881, 3.1305], [2.8136, 2.7206], [1.3912, 1.3487], [4.3602, 4.2429], [2.7773, 2.785],
+           [5.4944, 5.116], [4.3317, 4.049], [3.1599, 3.2046], [4.1115, 3.864], [4.3571, 4.3433], [3.284, 3.2046], [2.4186, 2.4776], [3.4594, 3.6021],
+           [2.7338, 2.785], [3.5514, 3.6021], [2.2314, 2.2042], [2.6923, 2.785], [1.9475, 1.9609], [2.509, 2.5963], [1.7543, 1.7445], [1.681, 1.7041],
+           [3.2695, 3.358], [4.1282, 4.2429], [1.2696, 1.2573], [2.4992, 2.5963], [1.4539, 1.4133], [2.7444, 2.7206], [1.4114, 1.4133], [1.9043, 1.8713],
+           [2.7722, 2.785], [2.6835, 2.4776], [2.312, 2.3097], [2.0607, 2.0548], [2.9144, 3.0581], [3.2703, 3.358], [4.6436, 4.3433], [2.9481, 2.8509],
+           [4.0114, 3.864], [4.4777, 4.8822], [3.9891, 4.1448], [3.1956, 3.2804], [3.0358, 3.0581], [3.3166, 3.358], [1.5539, 1.5161], [4.621, 4.9977],
+           [4.1395, 4.1448]]
       - label: "No earlier mention found"
         style: points
         points:
@@ -112,8 +113,8 @@ viewer_data:
            [5.0012, 4.9977], [2.3508, 2.3097], [3.4193, 3.2046], [4.875, 4.5513], [2.7979, 2.785], [3.0732, 3.1305], [3.9422, 3.864], [1.9573, 2.0073],
            [4.4468, 4.3433], [4.1384, 4.2429], [2.5809, 2.6577], [1.8845, 1.8713], [3.8792, 4.1448], [2.18, 2.1532], [7.0952, 7.098], [2.1907, 2.2042],
            [1.613, 1.6648], [4.5145, 4.5513], [1.8402, 1.8713], [3.3199, 3.358], [1.1783, 1.1999], [2.3517, 2.4776], [4.4688, 4.1448], [4.5669, 4.9977],
-           [3.2244, 3.2046], [3.9681, 3.7746], [3.6179, 3.864], [2.5626, 2.5362], [1.4561, 1.4468], [4.914, 4.8822], [2.4876, 2.4203], [4.1431, 4.3433],
-           [4.2536, 4.4461], [3.3505, 3.2046], [3.4154, 3.2046]]
+           [3.2244, 3.2046], [3.9681, 3.7746], [3.6179, 3.864], [2.5626, 2.5362], [4.914, 4.8822], [2.4876, 2.4203], [4.1431, 4.3433], [4.2536, 4.4461],
+           [3.3505, 3.2046], [3.4154, 3.2046]]
 ---
 
 ## Plain-language summary
@@ -126,10 +127,11 @@ A third star may help to bring close pairs together, and testing that needs larg
 I timed the eclipses in ZTF photometry without using the Gaia period and kept only systems that agree in both period and phase. As controls I shuffled the stars and added artificial signals to 110 light curves. Claude (Anthropic), an AI system, did the searches, analysis code and drafting under my direction.
 
 ## Results
-Of 1,197 systems with a strong timing signal, 833 return the Gaia period, against about 135 when shuffled. Adding the phase test leaves 371, and 93 of the 110 artificial signals were recovered. For 17 systems, timing and Gaia velocities together give masses.
+Of 1,197 systems with a strong timing signal, 833 return the Gaia period, against about 135 when shuffled. Adding the phase test leaves 371, and 93 of the 110 artificial signals were recovered. For 15 systems, timing and Gaia velocities together give masses; two further solutions give pair masses above 4 Suns with periods under 8 hours, which is physically implausible, and they are flagged. The VarWISE catalogue (arXiv:2605.19059) has 193 of the 371, and in all of them its NEOWISE period is a whole multiple of half our eclipse period (about 5% by chance), which checks the inner pairs but not the third stars.
 
 ## Discussion
-Gaia published the outer orbits. Of the 371 systems, 312 had an earlier mention, 167 of them in Zenodo records by A. Roberts (25668010, 25623996), V. Mathur (25104052) and S. Russell (25089021, 25017596). None of the 59 is in the full tables of Islam, which confirm six others of ours with TESS. The 59 may still hold a larger share of the chance matches. A specialist check of the 59 is the decisive next step.
+Gaia published the outer orbits. Of the 371 systems, 313 had an earlier mention, 167 of them in Zenodo records by A. Roberts (25668010, 25623996), V. Mathur (25104052) and S. Russell (25089021, 25017596). One more, TIC 237202126 (Gaia DR4 2263613314508498176), was already known from eclipse timing (Mitnyan et al. 2024; Borkovits et al. 2026, arXiv:2604.04004). None of the 58 is in the full tables of Islam, which confirm six others of ours with TESS. The 58 may still hold a larger share of the chance matches. A specialist check of the 58 is the decisive next step.
 
 ## Corrections
 2026-12-31: telescope pictures, a clearer chart where needed, and quick facts added. The claim is unchanged.
+2027-01-01: 58 systems, not 59, have no earlier mention: TIC 237202126 was already known, and we had not searched by TIC number. Two of the 17 mass solutions are now flagged as implausible. Added the VarWISE period check.

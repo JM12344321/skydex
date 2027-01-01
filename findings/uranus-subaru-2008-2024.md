@@ -394,6 +394,8 @@ For each season in the [2004 and 2007 stacks](https://github.com/dexes-org/skyde
 
 ## Corrections
 
+2027-01-01 UTC. Added the u24108b motion comparison at 48 sky displacements and the limits of the native Find_Orb check. The reference orbit and astrometry are unchanged.
+
 2027-01-01 UTC. Added the D101 comparison with two solutions near 746 days and the withheld December tests. The original four reference orbits and candidate status are unchanged.
 
 2026-12-31 UTC. Added D102 checks for 2002 and 2005.

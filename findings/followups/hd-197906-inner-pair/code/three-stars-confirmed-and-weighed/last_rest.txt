@@ -1,0 +1,31 @@
+squares by clock offset 0, .04, .08 ... [506, 506, 505, 526, 609, 720, 881, 1079, 1016, 835, 711, 634, 609, 614, 614, 609, 629, 700, 816, 987, 1098, 921, 748, 636, 541]
+left-out visit 33428298392560845 day 198.88 foretold speeds [ 22. -73.  55.] squares left 506 (456 numbers); other clocks 505 to 1098; best clock offset 0.02
+squares by clock offset 0, .04, .08 ... [726, 726, 740, 815, 951, 1085, 1193, 1196, 1078, 955, 862, 817, 806, 805, 810, 838, 909, 1021, 1142, 1232, 1139, 1026, 890, 774, 730]
+left-out visit 96882807057998966 day 1346.42 foretold speeds [ 25. -76.  56.] squares left 726 (456 numbers); other clocks 728 to 1232; best clock offset 0.00
+2027-03-16 19:12 A -9 B +68 C -65 (plus 25) closest pair 56
+2027-03-19 20:09 A -9 B -59 C +74 (plus 25) closest pair 50
+2027-03-22 21:36 A -9 B +68 C -65 (plus 25) closest pair 56
+2027-03-25 22:33 A -9 B -59 C +74 (plus 25) closest pair 50
+2027-03-29 00:28 A -9 B +68 C -65 (plus 25) closest pair 56
+2027-04-01 00:57 A -9 B -59 C +74 (plus 25) closest pair 50
+2027-04-04 02:52 A -9 B +68 C -65 (plus 25) closest pair 56
+2027-04-07 03:21 A -9 B -59 C +74 (plus 25) closest pair 50
+2027-04-10 05:16 A -9 B +68 C -65 (plus 25) closest pair 57
+2027-04-13 06:14 A -8 B -59 C +74 (plus 25) closest pair 50
+2027-04-16 08:09 A -8 B +68 C -65 (plus 25) closest pair 57
+2027-04-19 08:38 A -8 B -59 C +74 (plus 25) closest pair 51
+2027-04-22 10:33 A -8 B +68 C -65 (plus 25) closest pair 57
+2027-04-25 11:02 A -8 B -59 C +74 (plus 25) closest pair 51
+2027-04-28 12:57 A -8 B +68 C -65 (plus 25) closest pair 57
+2027-05-01 13:26 A -8 B -59 C +74 (plus 25) closest pair 51
+2027-05-04 15:21 A -8 B +68 C -65 (plus 25) closest pair 57
+2027-05-07 16:19 A -8 B -59 C +74 (plus 25) closest pair 51
+2027-05-10 18:14 A -8 B +67 C -65 (plus 25) closest pair 58
+2027-05-13 18:43 A -8 B -59 C +74 (plus 25) closest pair 52
+2027-05-16 20:38 A -8 B +67 C -65 (plus 25) closest pair 58
+2027-05-19 21:07 A -8 B -59 C +74 (plus 25) closest pair 52
+2027-05-22 23:02 A -8 B +67 C -66 (plus 25) closest pair 58
+2027-05-25 23:31 A -7 B -59 C +74 (plus 25) closest pair 52
+2027-05-29 01:26 A -7 B +67 C -66 (plus 25) closest pair 58
+2027-06-01 02:24 A -7 B -60 C +74 (plus 25) closest pair 52
+clock error by then 0.07 days

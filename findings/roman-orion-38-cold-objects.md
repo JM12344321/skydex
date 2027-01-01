@@ -3,7 +3,7 @@ id: roman-orion-38-cold-objects
 name: 38 possible lone planets hiding around the Orion Nebula
 batch_count: 38
 short_description: Cold, dim and without a star. Hubble shows one is young, and most may weigh less than 13 Jupiters
-claim: Public Roman images reveal 38 cold, point-like candidates in no list we could check; at an age of 3 Myr, 37 of them would lie below 13 Jupiter masses. A Hubble spectrum confirms one as cold and young.
+claim: Public Roman images reveal 38 cold, point-like candidates, detected by older surveys but in none of the lists of cold or planet-weight candidates we checked; at an age of 3 Myr, 37 of them would lie below 13 Jupiter masses. A Hubble spectrum confirms one as cold and young.
 claim_type: new discovery
 kind: brown-dwarf
 uat:
@@ -56,7 +56,7 @@ data:
   release: Roman public data of 8 October 2026; HST program 13763; SPHEREx DR1 and quick release
   usage_rules: Public NASA data. Credit Roman, Hubble, STScI, SPHEREx and IRSA.
 known_check:
-  date: '2026-12-31'
+  date: '2027-01-01'
   sources:
   - Skydex
   - Zenodo
@@ -98,7 +98,7 @@ viewer_data:
 ---
 
 ## Plain-language summary
-New images from the Roman telescope show 38 faint, cold points of light around the Orion Nebula that no list had flagged. If they are as young as the nebula, most weigh less than 13 Jupiters and formed without a parent star.
+New images from the Roman telescope show 38 faint, cold points of light around the Orion Nebula that no list we checked had flagged as cold. If they are as young as the nebula, most weigh less than 13 Jupiters and formed without a parent star.
 
 ## Introduction
 The lightest objects that can form alone set the lower limit of star formation. Deep infrared searches have concentrated on the centre of Orion, and Roman now covers its surroundings.
@@ -107,10 +107,11 @@ The lightest objects that can form alone set the lower limit of star formation. 
 I searched 2.85 square degrees in five filters with a colour index that separates low temperature from dust, Q = (F062 - F106) - 2.4 (F106 - F158) above about 3. I ran the same search on two control fields of 1.1 square degrees, compared positions with images 10 to 20 years older, and inspected all 42 faint candidates. I then searched the main archives for spectra and averaged SPHEREx data for 28 of the objects. Claude (Anthropic), an AI system, did the searches, analysis code and drafting under my direction.
 
 ## Results
-Between F158 = 17.5 and 19.5 the control fields gave no candidates and Orion gave 77 before cleaning. Of the 42 objects fainter than 19, 38 were in no list we checked. With cloudless Sonora Bobcat models, 37 of the 38 lie below 13 Jupiter masses at 3 Myr, and 26 at 5 Myr. In an older Hubble survey, 19 of 23 objects in the full list show water absorption. An archival Hubble spectrum of J053515.46-050020.7 matches the young M9.5 brown dwarf KPNO 4 and passes both tests for very low gravity. The mean SPHEREx spectrum of 28 others has water bands at 1.4 and 1.9 microns.
+Between F158 = 17.5 and 19.5 the control fields gave no candidates and Orion gave 77 before cleaning. Of the 42 objects fainter than 19, 38 were in none of the lists of cold or planet-weight candidates we checked. Older surveys had detected all 38: they are in the VISTA catalogue of Meingast et al. (2016, J/A+A/587/A153), and three are also in Robberto et al. (2010). With cloudless Sonora Bobcat models, 37 of the 38 lie below 13 Jupiter masses at 3 Myr, and 26 at 5 Myr. In an older Hubble survey, 19 of 23 objects in the full list show water absorption. An archival Hubble spectrum of J053515.46-050020.7 matches the young M9.5 brown dwarf KPNO 4 and passes both tests for very low gravity. The mean SPHEREx spectrum of 28 others has water bands at 1.4 and 1.9 microns.
 
 ## Discussion
 From the control fields, 5 to 15 of the 42 are probably impostors, so apart from the one with a spectrum the claim is for the group. The masses depend on the assumed age, and the first Roman calibration drifts by 10 to 15%. The 811 sources of Robberto (arXiv:2612.37584) are brighter and do not include these. Infrared spectra of more objects would settle it.
 
 ## Corrections
 2026-12-31: telescope pictures, a clearer chart where needed, and quick facts added. The claim is unchanged.
+2027-01-01: version 1 said the 38 were in no list we could check. That was too strong, because older infrared surveys list them as sources. What is new is their selection as cold, planet-weight candidates.
