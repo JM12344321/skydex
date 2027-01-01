@@ -278,6 +278,8 @@ reproduce:
     label: Fixed contrasts, splits and artificial sources
   - path: findings/code/uranus-subaru-2008-2024/d101_controls.csv
     label: D101 forward and reversed contrasts at 2,048 displacements
+  - path: findings/code/uranus-subaru-2008-2024/d101_motion.csv
+    label: D101 and u24108b fits at 48 displaced positions
   - path: findings/code/uranus-subaru-2008-2024/d101_check.py
     label: Recount the D101 holdouts and common controls
   - path: findings/code/uranus-subaru-2008-2024/check.py
@@ -364,6 +366,8 @@ I tracked each orbit through 36 Subaru exposures on November 27, 2024. I left th
 **D102.** The 947.52-day fit leads all six periods. Its peak lies 0.16″ from the prediction, but the two halves put it 0.44″ apart. Eight of 148 shifts did as well with the same six choices. This path still misses the four proposed 2004 and 2007 positions by 4.12″ RMS. October 16 lacks usable image support when I leave out 2007.
 
 ### D101 and the 746-day alternative
+
+I also moved the four u24108b positions to 48 other places on the sky and refitted each path to D101. One shifted path fitted the ten positions better. When I used the motion measured within each night as well, the real track ranked first. Its χ² was 14.30, compared with 19.69 for the best shifted track. The lead narrowed when I increased the assumed errors. These controls test chance matches to this candidate.
 
 A longer orbit can fit a short arc almost as well. I used the three September 2008 nights and one provisional position from November 27, 2024, then held both December nights out of the fit. The training χ² values were 4.89 for D101 and 4.89 and 6.12 for two solutions near 746 days. Each fit had eight degrees of freedom.
 

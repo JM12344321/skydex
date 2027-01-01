@@ -73,3 +73,15 @@ for r in trials[1:]:
 assert (hits, n) == (8, 1248)
 print("Three-night comparison on matched support", hits, "of", n)
 
+# Compare the shifted u24108b sky positions with the unshifted field.
+motion = read("motion")
+assert [int(row["field"]) for row in motion] == list(range(49))
+assert sum(int(row["starts"]) for row in motion) == 61
+assert sorted(round(math.hypot(number(r["east_as"]), number(r["north_as"]))) for r in motion) == [0] + [60] * 16 + [120] * 16 + [240] * 16
+for row in motion:
+    cost = sum(number(row["cost_" + str(i)]) for i in range(1, 6))
+    assert abs(cost - number(row["profiles_chi"])) < 1.e-6
+for key, expected, best in [("angles_chi", 1, 24), ("profiles_chi", 0, 18), ("floor_chi", 0, 18)]:
+    hit = sum(number(row[key]) <= number(motion[0][key]) for row in motion[1:])
+    assert hit == expected and min(motion[1:], key=lambda r: number(r[key]))["field"] == str(best)
+    print(key, hit, "of 48 shifted sky positions fit as closely")

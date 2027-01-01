@@ -26,3 +26,17 @@ The fixed December contrast difference uses the lower score on the two dates for
 A search over 15,940 local September 2008 profile states using earlier images through 2021, including a two-night July 2014 difference, gave 629 states with coverage in every training image group. Its highest-scoring track missed the three 2024 centres by 0.98″ RMS. It gave +1.84, −1.38 and −0.40. Some earlier archival light follows the 664-day family, but the October 2007 and July 2014 reductions are sensitive to stationary light. I have not promoted these to positions. I could not recover all three September dates from the 2024 measurements alone.
 
 The accompanying calculation checks the tabulated orbit errors, fixed contrasts, injection gains and shifted comparisons. It does not reduce the detector data or rerun the fits. The counts apply to the named comparisons only. Neither the original search across thousands of candidate tracks nor subsequent choices of model and sky treatment are independent trials. No discovery probability follows from these counts.
+
+## A check specific to u24108b
+
+I kept D101 fixed and rotated the four T09 directions of u24108b to 16 bearings at each of 60, 120 and 240 arcseconds. The motion table uses the archive's field order. I refitted each of the 61 available starting orbits across the true and 48 shifted fields and took the lowest converged cost per field. I compared the ten published directions with a second reduction using position and angular rate on each of the five nights. Each fit has 14 degrees of freedom. The two reductions share the exposures.
+
+For the rate test I recovered each rotation from the four directions and applied it to the December reference positions at the actual shutter times. I mapped the tangent components back to the original local basis before applying the measurement matrices and covariances. The control moves the measured track. It makes no claim that another object exists at the shifted location.
+
+* With positions alone, field 24 gave χ² 5.02 compared with 6.06 for the real field. With nightly positions and rates it gave 22.96 against 14.30. Field 18 was the closest competitor at 19.69.
+* Adding independent floors of 0.10″ in position and 0.10″ per hour in rate gave 3.63 for the real field and 4.28 for the best control. Neither weighting gives a calibrated probability. This is a follow-up on a selected target, with a finite set of starting orbits.
+* Dropping one night at a time from the five profiles gave position errors of 0.045″, 0.125″ and 2.543″ in September 2008 and 0.151″ and 0.177″ in December 2024. The September 29 prediction missed the light. These tests keep both apparitions in the training data.
+
+Three starts of the six-parameter fit to the ten directions converged near 663.991 days with radial RMS 0.094″. The two longer solutions gave 0.408″ and 0.441″. These results use the separate numerical integrator, parametrized by position, velocity direction and period. In the native Find_Orb runs I could reproduce the first longer solution using all ten directions. I could not reproduce the 664-day solution with all ten retained. The published reference orbit is unchanged.
+
+The compact script verifies the per-night sums and rankings using the tabulated costs. It does not refit the 61 trajectories.
