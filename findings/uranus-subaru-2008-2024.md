@@ -172,7 +172,7 @@ viewer_data:
         - -0.112928
       color: '#72d59c'
 reproduce:
-  command: python3 findings/code/uranus-subaru-2008-2024/check.py
+  command: python3 findings/code/uranus-subaru-2008-2024/check.py && python3 findings/code/uranus-subaru-2008-2024/d101_check.py
   files:
   - path: findings/code/uranus-subaru-2008-2024/catalog.csv
     label: Four candidate orbits and review references
@@ -268,6 +268,18 @@ reproduce:
     label: Forty-one local orbit fits and the September 2004 selection scores
   - path: findings/code/uranus-subaru-2008-2024/d102_timeline.csv
     label: Nightly checks of the trial selected with the 2004 images
+  - path: findings/code/uranus-subaru-2008-2024/d101_review.md
+    label: Testing the longer D101 orbit and limits of this comparison
+  - path: findings/code/uranus-subaru-2008-2024/d101_orbits.csv
+    label: Six fitted states for two D101 holdouts
+  - path: findings/code/uranus-subaru-2008-2024/d101_tracks.csv
+    label: D101 and two alternatives at 85 shutter midpoints
+  - path: findings/code/uranus-subaru-2008-2024/d101_stacks.csv
+    label: Fixed contrasts, splits and artificial sources
+  - path: findings/code/uranus-subaru-2008-2024/d101_controls.csv
+    label: D101 forward and reversed contrasts at 2,048 displacements
+  - path: findings/code/uranus-subaru-2008-2024/d101_check.py
+    label: Recount the D101 holdouts and common controls
   - path: findings/code/uranus-subaru-2008-2024/check.py
     label: Check residuals, satellite distances, predictions, response grids and fit statistics
   repo: https://github.com/JM12344321/ObjectStorage/tree/52dbaded9e9de8badd140265c974fad95f74c30bba1229105b900c6edbbae836
@@ -298,7 +310,7 @@ reported_to: MPC helpdesk review requests TNONSHLP-300, TNONSHLP-297, TNONSHLP-2
 
 ## Plain-language summary
 
-I found two promising ways to connect the Subaru images across 16 years. For **u24112b**, an orbit based on 2004, 2007 and 2008 predicts where faint sources appear in both 2021 and 2024 to within 0.3″. **u24116a** also fits several seasons. The November 2024 images favor **D101** for **u24108b**. For **u24112c**, the same 947.52-day orbit ranked first among six orbits in both August 2005 and November 2024.
+I found two promising ways to connect the Subaru images across 16 years. For **u24112b**, an orbit based on 2004, 2007 and 2008 predicts where faint sources appear in both 2021 and 2024 to within 0.3″. **u24116a** also fits several seasons. For **u24108b**, the 664-day **D101** orbit predicts both December nights to within 0.27″ when given the September 2008 positions and rates and one November 2024 position. Two longer orbits miss by more than 5″. For **u24112c**, the same 947.52-day orbit ranked first among six orbits in both August 2005 and November 2024.
 
 ## Introduction
 
@@ -351,6 +363,19 @@ I tracked each orbit through 36 Subaru exposures on November 27, 2024. I left th
 
 **D102.** The 947.52-day fit leads all six periods. Its peak lies 0.16″ from the prediction, but the two halves put it 0.44″ apart. Eight of 148 shifts did as well with the same six choices. This path still misses the four proposed 2004 and 2007 positions by 4.12″ RMS. October 16 lacks usable image support when I leave out 2007.
 
+### D101 and the 746-day alternative
+
+A longer orbit can fit a short arc almost as well. I used the three September 2008 nights and one provisional position from November 27, 2024, then held both December nights out of the fit. The training χ² values were 4.89 for D101 and 4.89 and 6.12 for two solutions near 746 days. Each fit had eight degrees of freedom.
+
+| Withheld night | D101 error | D101 contrast | Longer orbit A | Longer orbit B |
+|---|---:|---:|---:|---:|
+| Dec 2 | 0.15″ | +7.21 | 5.61″ / −0.79 | 7.54″ / +1.51 |
+| Dec 3 | 0.26″ | +6.54 | 6.67″ / +0.38 | 9.10″ / −0.03 |
+
+The last two columns give position error and contrast. Both halves of both December nights show light at the fixed D101 predictions. No common displacement out of 1,348 with coverage for all three orbits matched D101’s weaker-night lead over the better alternative. The displacements overlap.
+
+**This is a retrospective test.** I had used the proposed linkage to find the November source and identify the orbits to test. A fit using earlier images alone still missed the December light. The result favors D101 over these two alternatives. I have kept the candidate status and added no astrometry. [Prediction maps](https://github.com/dexes-org/skydex/blob/main/findings/assets/uranus-subaru-2008-2024/d101-held.png) · [Methods and limits](https://github.com/dexes-org/skydex/blob/main/findings/code/uranus-subaru-2008-2024/d101_review.md)
+
 ### D102 on August 3, 2005
 
 The same 947.52-day orbit ranked first on August 3, 2005 and November 27, 2024. I fitted all six orbits to September 2008 and December 2024 alone.
@@ -364,6 +389,8 @@ September 1 was the best lead in 2002. It weakened after sky subtraction. I adde
 For each season in the [2004 and 2007 stacks](https://github.com/dexes-org/skydex/blob/main/findings/assets/uranus-subaru-2008-2024/season-tests.png), I shifted both nights together and compared the weaker night. For u24112b and u24116a, none of 1,595–2,048 usable shifts per test matched the predicted location. These overlapping controls measure local contrast. The [test notes](https://github.com/dexes-org/skydex/blob/main/findings/code/uranus-subaru-2008-2024/tests.md) give the split results and limits.
 
 ## Corrections
+
+2027-01-01 UTC. Added the D101 comparison with two solutions near 746 days and the withheld December tests. The original four reference orbits and candidate status are unchanged.
 
 2026-12-31 UTC. Added D102 checks for 2002 and 2005.
 
