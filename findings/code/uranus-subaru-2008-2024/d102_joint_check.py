@@ -7,6 +7,7 @@ selection or image processing. No proposed position is promoted to astrometry.
 """
 
 import csv
+import sys
 from collections import Counter
 from math import cos, degrees, hypot, isclose, pi, radians, sin, sqrt
 from pathlib import Path
@@ -86,6 +87,7 @@ def check_scores():
         print(f"{branch} d    matched gain {gain:+.5f}    omitted fit {held[0]['period_d']} d")
 
     for i, row in enumerate(trials):
+        # Each trial shares the displacement across both branches.
         if int(row["trial"]) != i:
             raise ValueError("Out-of-order displacements")
         for year in ("2004", "2007", "2010", "2024"):
@@ -100,9 +102,76 @@ def check_scores():
     full = [r for r in controls if r["supported_947"] == r["supported_1138"] == "5"]
     for sample in (controls, full):
         ge = sum(best(r) >= target for r in sample)
-        print(f"Either family at least as high as target: {ge}/{len(sample)}, maximum {max(map(best, sample)):.5f}")
+        print(f"Either family reached the target in {ge}/{len(sample)}, maximum {max(map(best, sample)):.5f}")
     if len(full) != 951 or max(map(best, controls)) >= target:
         raise ValueError("Local ranks changed")
+
+    def lead(row):
+        return float(row["gain_947"]) - float(row["gain_1138"])
+
+    print(f"Gain difference {lead(trials[0]):+.5f}, largest displaced difference {max(map(lead, controls)):+.5f}")
+    if lead(trials[0]) <= max(map(lead, controls)):
+        raise ValueError("Control margin changed")
+
+    additional = [r for r in nights if r["fit"] == "same" and r["role"] == "other"]
+    by_date = {(r["utc_date"], r["family"]): float(r["contrast"]) for r in additional}
+    days = sorted({r["utc_date"] for r in additional})
+    if len(days) != 5 or len(by_date) != 10:
+        raise ValueError("Expected five matched dates beyond the endpoints")
+    for day in days:
+        short, long = (by_date[day, k] for k in ("947", "1138"))
+        if short <= long:
+            raise ValueError(f"Ordering changed on {day}")
+        print(f"{day}    matched contrast {short:+.2f} vs {long:+.2f}")
+
+    forecasts = read("forecasts")
+    if len(forecasts) != len(trials):
+        raise ValueError("Incomplete seasonal controls")
+    for row, trial in zip(forecasts, trials):
+        for key in ("trial", *(k for k in row if k.endswith("_arcsec"))):
+            if row[key] != trial[key]:
+                raise ValueError("Forecast and matched offsets differ")
+    for group, expected in (("2004", 0), ("2007", 26), ("2010", 34), ("2007_both", 132)):
+        def pair(r):
+            return float(r[group + "_947"]), float(r[group + "_1138"])
+        short, long = pair(forecasts[0])
+        ge = sum(max(pair(row)) >= max(short, long) for row in forecasts[1:])
+        if ge != expected or short <= long:
+            raise ValueError(f"Forecast rank changed for {group}")
+        print(f"{group}    withheld log scores {short:+.2f} vs {long:+.2f}, controls {ge}/{len(controls)}")
+
+
+def check_timing():
+    """Optional NumPy replay of the shutter permutations, including block shuffles."""
+    import numpy as np
+
+    tables = {}
+    for row in read("timing"):
+        key = row["utc_date"], row["family"]
+        matrix = tables.setdefault(key, [])
+        if len(matrix) + 1 != int(row["shutter"]):
+            raise ValueError("Unexpected shutter order")
+        matrix.append([float(row[f"position_{j+1}"]) for j in range(int(row["n"]))])
+    if len(tables) != 10:
+        raise ValueError("Missing timing tests")
+    for key, matrix in sorted(tables.items()):
+        a = np.asarray(matrix)
+        n = len(a)
+        if a.shape != (n, n) or not np.all(np.isfinite(a)):
+            raise ValueError("Invalid shutter matrix")
+        x = np.arange(n)
+        rng = np.random.default_rng(122004 + n)
+        random = rng.random((16384, n)).argsort(axis=1)
+        groups = [x[i:i+4] for i in range(0, n, 4)]
+        orders = rng.random((16384, len(groups))).argsort(axis=1)
+        blocks = np.array([np.concatenate([groups[j] for j in seq]) for seq in orders])
+        def count(idx):
+            return int(np.count_nonzero(a[x, idx].sum(axis=1) >= a.trace() - 1e-10))
+        result = count(random), count(blocks)
+        published = {("2004-09-16", "947"): (44, 17), ("2007-10-17", "947"): (2, 159)}
+        if key in published and result != published[key]:
+            raise ValueError(f"Timing ranks changed for {key}")
+        print(*key, "shuffles reaching observed sum out of 16384, individual and block", *result)
 
 
 def main():
@@ -111,6 +180,7 @@ def main():
     if tuple(r["solution"] for r in states) != SOLUTIONS or len(predictions) != 16:
         raise ValueError("Expected four states with four sky predictions each")
     targets = set()
+    errors = {}
     print("solution          period (d)    radial RMS (arcsec)")
     for state in states:
         name = state["solution"]
@@ -123,10 +193,16 @@ def main():
                            r["proposed_dec_deg"]) for r in rows))
         rms = sqrt(sum(residual(r) ** 2 for r in rows) / len(rows))
         check(state, "rms_arcsec", rms)
+        errors[name] = (rms, max(float(r["radial_arcsec"]) for r in rows))
         print(f"{name:16}  {p:10.6f}    {rms:10.6f}")
     if len(targets) != 1:
         raise ValueError("Solutions use different proposed positions")
+    rms, worst = errors["omit_2004_2007"]
+    reduction = 100 * (1 - rms / errors["endpoint"][0])
+    print(f"With both years omitted, RMS falls {reduction:.1f}% and the maximum miss is {worst:.4f} arcsec")
     check_scores()
+    if "--timing" in sys.argv:
+        check_timing()
 
 
 if __name__ == "__main__":
