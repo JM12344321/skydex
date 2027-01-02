@@ -172,7 +172,7 @@ viewer_data:
         - -0.112928
       color: '#72d59c'
 reproduce:
-  command: python3 findings/code/uranus-subaru-2008-2024/check.py && python3 findings/code/uranus-subaru-2008-2024/d101_check.py && python3 findings/code/uranus-subaru-2008-2024/d102_joint_check.py
+  command: python3 findings/code/uranus-subaru-2008-2024/check.py && python3 findings/code/uranus-subaru-2008-2024/d101_check.py && python3 findings/code/uranus-subaru-2008-2024/d102_joint_check.py && python3 findings/code/uranus-subaru-2008-2024/oct17_check.py
   files:
   - path: findings/code/uranus-subaru-2008-2024/catalog.csv
     label: Four candidate orbits and review references
@@ -300,6 +300,30 @@ reproduce:
     label: D101 and u24108b fits at 48 displaced positions
   - path: findings/code/uranus-subaru-2008-2024/d101_check.py
     label: Recount the D101 holdouts and common controls
+  - path: findings/code/uranus-subaru-2008-2024/oct17_review.md
+    label: D101 on October 17, 2007 and limits of the search
+  - path: findings/code/uranus-subaru-2008-2024/oct17_check.py
+    label: Repeat detector permutations and recount the October 17 controls
+  - path: findings/code/uranus-subaru-2008-2024/oct17_frames.csv
+    label: October 17 exposure identifiers and sample 59 predictions
+  - path: findings/code/uranus-subaru-2008-2024/oct17_all_paths.csv
+    label: Fixed scores and split tests for 391 tracks
+  - path: findings/code/uranus-subaru-2008-2024/oct17_controls.csv
+    label: Maxima at each sky displacement
+  - path: findings/code/uranus-subaru-2008-2024/oct17_coherent_hits.csv
+    label: Placements matching the same-path criteria
+  - path: findings/code/uranus-subaru-2008-2024/oct17_matrix.csv
+    label: Filtered detector measurements by exposure and predicted location
+  - path: findings/code/uranus-subaru-2008-2024/oct17_native.csv
+    label: Detector contrasts by archive source
+  - path: findings/code/uranus-subaru-2008-2024/oct17_deletions.csv
+    label: Single-exposure omission tests
+  - path: findings/code/uranus-subaru-2008-2024/oct17_timing.csv
+    label: Random and cyclic timing controls
+  - path: findings/code/uranus-subaru-2008-2024/oct17_plants.csv
+    label: Artificial source recovery and positional scatter
+  - path: findings/code/uranus-subaru-2008-2024/oct17_speed.csv
+    label: Apparent motion and injection errors
   - path: findings/code/uranus-subaru-2008-2024/check.py
     label: Check residuals, satellite distances, predictions, response grids and fit statistics
   repo: https://github.com/JM12344321/ObjectStorage/tree/52dbaded9e9de8badd140265c974fad95f74c30bba1229105b900c6edbbae836
@@ -400,6 +424,16 @@ The last two columns give position error and contrast. Both halves of both Decem
 
 **This is a retrospective test.** I had used the proposed linkage to find the November source and identify the orbits to test. A fit using earlier images alone still missed the December light. The result favors D101 over these two alternatives. I have kept the candidate status and added no astrometry. [Prediction maps](https://github.com/dexes-org/skydex/blob/main/findings/assets/uranus-subaru-2008-2024/d101-held.png) · [Methods and limits](https://github.com/dexes-org/skydex/blob/main/findings/code/uranus-subaru-2008-2024/d101_review.md)
 
+### D101 on October 17, 2007
+
+I tested 17 Subaru exposures along a 664-day path selected in earlier work. The nominal orbit center missed the light. At the selected path, the contrast was +4.44 forward and −1.66 in reverse. The first eight exposures scored +3.92 and the last nine only +0.79. Using October 16 to estimate the background raised those scores to +4.91 and +2.94.
+
+**The full search failed my 1% cutoff.** With the reference images, 128 of 2,048 displaced searches matched the weakest split prediction. I then asked how often one path matched both the full stack and the split predictions in both reductions. Ten shifts qualified. Nine landed within 1″ of the same source.
+
+I kept this as a provisional lead and added no position to the orbit.
+
+[Split stacks](https://github.com/dexes-org/skydex/blob/main/findings/assets/uranus-subaru-2008-2024/d101-oct17.webp) · [Fixed sky](https://github.com/dexes-org/skydex/blob/main/findings/assets/uranus-subaru-2008-2024/d101-oct17-sky.webp) · [Motion-aligned blink](https://github.com/dexes-org/skydex/blob/main/findings/assets/uranus-subaru-2008-2024/d101-oct17-blink.webp) · [Detector checks and limits](https://github.com/dexes-org/skydex/blob/main/findings/code/uranus-subaru-2008-2024/oct17_review.md)
+
 ### D102 on August 3, 2005
 
 The same 947.52-day orbit ranked first on August 3, 2005 and November 27, 2024. I fitted all six orbits to September 2008 and December 2024 alone.
@@ -432,6 +466,8 @@ With all 33 nights included, my preferred orbit has a period of **947.406 days**
 For each season in the [2004 and 2007 stacks](https://github.com/dexes-org/skydex/blob/main/findings/assets/uranus-subaru-2008-2024/season-tests.png), I shifted both nights together and compared the weaker night. For u24112b and u24116a, none of 1,595–2,048 usable shifts per test matched the predicted location. These overlapping controls measure local contrast. The [test notes](https://github.com/dexes-org/skydex/blob/main/findings/code/uranus-subaru-2008-2024/tests.md) give the split results and limits.
 
 ## Corrections
+
+2027-01-02 UTC. Added October 17, 2007 split stacks, detector measurements and search controls for D101 (u24108b). The four reference orbits, candidate status and astrometry are unchanged.
 
 2027-01-01 UTC. Added D102 predictions with both early years withheld, separate forecasts for three seasons, shutter timing tests and the comparison on 451 matching exposures. The four reference orbits and candidate status are unchanged.
 
